@@ -9,7 +9,7 @@
 
 - **{owner}** — the accountable human. Gates product decisions, decision acceptance, contract changes, and every irreversible edge.
 - **PM agent** — the main agent, launched from the hub. Discusses intent, scopes, persists tickets **to Musher via the CLI**, delegates, logs outcomes. **Never writes implementation code** — each surface has a sub-agent carrying its own conventions; a PM that codes bypasses them.
-- **Sub-agents** (`.claude/agents/`): <!-- one per surface/repo, plus an `ops`-style agent if you deploy/publish — the only agent at the public edge, hard-gated on the owner. -->
+- **Sub-agents** (defined in `agents/`, generated out to every harness): <!-- one per surface/repo, plus an `ops`-style agent if you deploy/publish — the only agent at the public edge, hard-gated on the owner. -->
 
 ## Working the board (the CLI)
 

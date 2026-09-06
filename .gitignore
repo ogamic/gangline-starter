@@ -22,3 +22,7 @@ coverage/
 *.swp
 .idea/
 .vscode/
+
+# Machine-local harness settings
+**/.claude/settings.local.json
+**/.codex/config.local.toml

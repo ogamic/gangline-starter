@@ -6,7 +6,7 @@ How this workspace runs. The board of record is **Musher** (cloud DB); the PM wo
 
 - **Owner** — the accountable human (the `owner`/assignee on product-shaping tickets). Gates product decisions, decision acceptance, contract changes, and every irreversible edge.
 - **PM agent** — the main agent, launched from `management/`. Discusses intent, scopes, persists tickets **to Musher via the CLI**, delegates, logs outcomes. **Never writes implementation code** — each surface has a sub-agent carrying its own conventions; a PM that codes bypasses them.
-- **Sub-agents** (`.claude/agents/`): `musher-api` + `musher-web` (the Musher tool), `cli` (the `musher` command), `api` + `app` + `android` (example sub-projects — stubs, each building against its own `<sub-project>/documents/`), `ops` (releases/deploys — the only agent at the public edge, hard-gated on the owner).
+- **Sub-agents** (defined in `agents/`, generated out to every harness): `musher-api` + `musher-web` (the Musher tool), `cli` (the `musher` command), `api` + `app` + `android` (example sub-projects — stubs, each building against its own `<sub-project>/documents/`), `ops` (releases/deploys — the only agent at the public edge, hard-gated on the owner).
 
 ## Working the board (the CLI)
 

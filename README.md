@@ -23,7 +23,7 @@ This is a **template** — the operating layer plus worked example sub-projects.
 ```bash
 # 1. Use this template (or clone) → your own workspace repo
 git clone <your-workspace> my-workspace && cd my-workspace/management
-#    open your coding agent (e.g. Claude Code) HERE, in management/
+#    open your coding agent HERE, in management/ — Claude Code, Codex, or Antigravity
 ```
 
 `management/` is the hub — the PM agent's home. Start with **[management/README.md](management/README.md)** (the hub index) and **[management/playbook.md](management/playbook.md)** (the operating model: flow, autonomy rubric, evidence bar).
@@ -51,7 +51,8 @@ Workspaces themselves are created in the web app.
 ## How it works
 
 - **The hub is `management/`** — launch your agent there. It holds the operating layer; your code lives in sibling repos.
-- **A PM agent runs the hub** and never writes code — it scopes work into tickets and delegates to **sub-agents**, one per surface (see `management/.claude/agents/`).
+- **A PM agent runs the hub** and never writes code — it scopes work into tickets and delegates to **sub-agents**, one per surface (defined once in `management/agents/`).
+- **Harness-neutral.** Roles are written once and generated out to Claude Code, Codex, and Antigravity by `management/scripts/sync-agents.mjs`; `management/AGENTS.md` is the shared contract every harness reads.
 - **The board is Musher** (Postgres): tickets, decisions, and docs are rows. Machine state (lane, priority, owner) is columns; human judgment (context, plan, outcome) is the body.
 - **Decisions are governed documents** (`kind=decision`) — append-only in spirit; you supersede rather than rewrite.
 - **What the product does** lives in `management/platform/` — the single source of truth for the Musher tool.
@@ -59,7 +60,7 @@ Workspaces themselves are created in the web app.
 ## What's in this template
 
 ```
-management/   ← the hub: launch your agent here (CLAUDE.md, playbook.md, platform specs, sub-agents)
+management/   ← the hub: launch your agent here (AGENTS.md, playbook.md, platform specs, sub-agents)
 projects/     ← worked example stubs (api / app / android), each documenting itself
 ```
 
@@ -67,7 +68,7 @@ projects/     ← worked example stubs (api / app / android), each documenting i
 
 ## Adding a real sub-project
 
-Drop its code into `projects/<name>/`, fill in its `documents/` (architecture, conventions, response-format), register it as a Musher workspace (created in the web app), and add a `.claude/agents/<name>.md` (see `templates/agent.md`). The sub-project's `documents/` is the spec its agent builds against.
+Drop its code into `projects/<name>/`, fill in its `documents/` (architecture, conventions, response-format), register it as a Musher workspace (created in the web app), and add its agent: body at `agents/<name>.md`, entry in `agents/manifest.json`, then `node scripts/sync-agents.mjs` (see `templates/agent.md`). The sub-project's `documents/` is the spec its agent builds against.
 
 ## License
 

@@ -1,0 +1,30 @@
+{
+  "_comment": "Tool-neutral agent registry. Bodies live in agents/<name>.md. Run `node scripts/sync-agents.mjs` after editing either, then commit the generated .claude/ .codex/ .agents/ output.",
+  "agents": [
+    {
+      "name": "api",
+      "description": "Use this agent for the `api` sub-project at ../projects/api (sibling of the hub) — an example backend service (Node · Express · TypeScript · Postgres). Currently a STUB (no code yet). Its spec is its own ../projects/api/documents/ (architecture, coding-conventions, response-format). Do NOT use for the Musher tool (`musher-api`/`musher-web`/`cli`) or the other sub-projects (`app`, `android`).\n\n<example>\nuser: \"Scaffold the api sub-project's first endpoint\"\nassistant: \"I'll use the api agent — it reads ../projects/api/documents/ as its spec and builds only under ../projects/api.\"\n</example>",
+      "codex": {
+        "model_reasoning_effort": "high",
+        "sandbox_mode": "workspace-write"
+      }
+    },
+    {
+      "name": "app",
+      "description": "Use this agent for the `app` sub-project at ../projects/app (sibling of the hub) — an example web client (React · Vite · TypeScript · Tailwind). Currently a STUB (no code yet). Its spec is its own ../projects/app/documents/ (architecture, coding-conventions, response-format). Do NOT use for the Musher tool (`musher-web`/`musher-api`/`cli`) or the other sub-projects (`api`, `android`).\n\n<example>\nuser: \"Build the app sub-project's first screen\"\nassistant: \"I'll use the app agent — it reads ../projects/app/documents/ as its spec and builds only under ../projects/app.\"\n</example>",
+      "codex": {
+        "model_reasoning_effort": "high",
+        "sandbox_mode": "workspace-write"
+      }
+    },
+    {
+      "name": "android",
+      "description": "Use this agent for the `android` sub-project at ../projects/android (sibling of the hub) — an example mobile client (Kotlin · Jetpack Compose · MVVM · Hilt · Retrofit). Currently a STUB (no code yet). Its spec is its own ../projects/android/documents/ (architecture, coding-conventions, response-format). Do NOT use for the Musher tool (`musher-api`/`musher-web`/`cli`) or the other sub-projects (`api`, `app`).\n\n<example>\nuser: \"Scaffold the android sub-project's first screen\"\nassistant: \"I'll use the android agent — it reads ../projects/android/documents/ as its spec and builds only under ../projects/android.\"\n</example>",
+      "codex": {
+        "model_reasoning_effort": "high",
+        "sandbox_mode": "workspace-write"
+      }
+    }
+  ],
+  "skills": []
+}

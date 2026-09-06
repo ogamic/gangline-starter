@@ -4,7 +4,7 @@ The operating layer of this workspace. Launch your coding agent here. This hub i
 
 ## Index
 
-- **[CLAUDE.md](CLAUDE.md)** — entry point for the PM agent: the core rule, how the board works, surfaces
+- **[AGENTS.md](AGENTS.md)** — the operating contract, read by every harness: the core rule, how the board works, surfaces, harnesses ([CLAUDE.md](CLAUDE.md) is a shim that imports it)
 - **[playbook.md](playbook.md)** — roles, autonomy rubric, delegation briefs, evidence bar
 
 ## The board is Musher
@@ -25,15 +25,15 @@ Tickets, decisions, docs, and comments are rows in Musher's Postgres, served by 
 
 - **[../projects/api](../projects/api)** — example backend service · **[../projects/app](../projects/app)** — example web client · **[../projects/android](../projects/android)** — example mobile client. Agents: `api`, `app`, `android`.
 
-Adding a real sub-project: drop in code, fill its `documents/`, register it as a Musher workspace (created in the web app), and add a `.claude/agents/<name>.md` from [templates/agent.md](templates/agent.md).
+Adding a real sub-project: drop in code, fill its `documents/`, register it as a Musher workspace (created in the web app), and add its agent — body at `agents/<name>.md`, entry in `agents/manifest.json`, then `node scripts/sync-agents.mjs` — from [templates/agent.md](templates/agent.md).
 
 ### platform/ — product + system specs
 
 The current specs for the Musher tool: [manifesto.md](platform/manifesto.md) (what Gangline is), [musher.md](platform/musher.md) (the cloud board), [tickets.md](platform/tickets.md) + [board.md](platform/board.md) (the work model), [inbox.md](platform/inbox.md) (intake), and [ops/](platform/ops/) (the release runbook + deploy ledger). Read them as current law.
 
-### .claude/ — harness
+### agents/ + scripts/ — the harness layer
 
-Sub-agents, one per surface: `musher-api` · `musher-web` · `cli` · `api` · `app` · `android` · `ops` (the human-gated edge). No hooks — the board is live in Musher, nothing to regenerate.
+One definition, three tools. `agents/manifest.json` plus one `agents/<name>.md` role prompt per sub-agent (`api` · `app` · `android` here; add `musher-api`, `musher-web`, `cli`, and an `ops` edge agent as you grow into them). `node scripts/sync-agents.mjs` fans them out to `.claude/agents/`, `.codex/agents/`, and `.agents/skills/` — all generated, never hand-edited; `--check` fails on stale. See the Harnesses section of [AGENTS.md](AGENTS.md). No hooks — they're Claude-Code-only, and the board is live in Musher anyway.
 
 ### templates/ — [agent.md](templates/agent.md) · [playbook.md](templates/playbook.md)
 
